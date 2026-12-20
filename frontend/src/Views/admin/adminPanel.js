@@ -33,6 +33,8 @@ import {
 } from "../../APIs/admin";
 import { getAllContests, createContest, deleteContest } from "../../APIs/contest";
 import AdminContestResults from "./contestResults";
+import DashboardShell from "../../components/dashboard/shell/DashboardShell";
+import { PageHeader, StatCard } from "../../components/dashboard/shell/ui";
 
 const TOKEN_KEY = "algomate_admin_token";
 
@@ -389,76 +391,65 @@ export default function AdminPanel() {
     }
   };
 
-  // ------------------- LOGIN SCREEN (THEMED) -------------------
+  // ------------------- LOGIN SCREEN -------------------
   if (!token) {
     return (
-      <div className="min-h-screen bg-gradient-to-b from-gray-950 via-[#0a0f1d] to-black_A flex items-center justify-center text-white px-4 pt-24 pb-12 font-sans relative overflow-hidden">
-        {/* Glow circles */}
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-600/15 rounded-full blur-3xl pointer-events-none"></div>
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-600/15 rounded-full blur-3xl pointer-events-none"></div>
-
-        <div className="w-full max-w-md bg-gray-900/90 backdrop-blur-xl border border-gray-800 rounded-3xl p-8 shadow-2xl space-y-6 relative z-10">
-          <div className="text-center space-y-2">
-            <div className="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center shadow-lg shadow-blue-500/30">
-              <Shield className="w-7 h-7 text-white" />
+      <div className="am-workspace min-h-screen flex items-center justify-center text-gray-100 px-4 py-12 font-sans">
+        <div className="w-full max-w-md am-card p-8 flex flex-col gap-6 animate-fade-up">
+          <div className="flex flex-col items-center gap-3 text-center">
+            <div className="w-12 h-12 rounded-xl border border-brand-500/30 bg-brand-500/10 flex items-center justify-center">
+              <Shield className="w-6 h-6 text-brand-300" aria-hidden="true" />
             </div>
-            <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight text-white">
-              AlgoMate Admin
+            <p className="am-eyebrow text-brand-300">Restricted area</p>
+            <h1 className="font-display text-2xl font-semibold tracking-tight text-gray-50">
+              AlgoMate Admin Console
             </h1>
-            <p className="text-gray-400 text-xs md:text-sm">
-              Sign in to manage mentor applications, weekly contests, question bank & metrics.
+            <p className="am-subtitle">
+              Sign in to manage mentor applications, weekly contests, question bank and metrics.
             </p>
           </div>
 
-          <form onSubmit={handleLogin} className="space-y-4">
-            <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-gray-300">
-                Admin Email
+          <form onSubmit={handleLogin} className="flex flex-col gap-4">
+            <div className="flex flex-col gap-1.5">
+              <label htmlFor="admin-email" className="am-label">
+                Admin email
               </label>
               <input
+                id="admin-email"
                 type="email"
                 placeholder="admin@algomate.com"
-                className="w-full bg-gray-950 border border-gray-700/80 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500 transition-all"
+                className="am-input"
                 value={form.Email}
                 onChange={(e) => setForm({ ...form, Email: e.target.value })}
                 required
               />
             </div>
 
-            <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-gray-300">
+            <div className="flex flex-col gap-1.5">
+              <label htmlFor="admin-password" className="am-label">
                 Password
               </label>
               <input
+                id="admin-password"
                 type="password"
                 placeholder="••••••••••••"
-                className="w-full bg-gray-950 border border-gray-700/80 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500 transition-all"
+                className="am-input"
                 value={form.Password}
                 onChange={(e) => setForm({ ...form, Password: e.target.value })}
                 required
               />
             </div>
 
-            <button
-              type="submit"
-              disabled={loggingIn}
-              className="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 disabled:opacity-50 text-white font-bold py-3 rounded-xl text-sm shadow-lg shadow-blue-600/30 transition-all hover:scale-[1.01]"
-            >
-              {loggingIn ? "Signing in..." : "Sign in to Dashboard"}
+            <button type="submit" disabled={loggingIn} className="am-btn-primary w-full py-3">
+              {loggingIn ? "Signing in..." : "Sign in to dashboard"}
             </button>
           </form>
 
-          {/* Quick Demo Access Divider */}
-          <div className="pt-2 border-t border-gray-800 text-center space-y-3">
-            <p className="text-[11px] text-gray-500">
-              Testing locally without backend credentials?
-            </p>
-            <button
-              onClick={handleQuickDemoLogin}
-              className="w-full py-2.5 px-4 rounded-xl bg-gray-800/80 hover:bg-gray-800 border border-gray-700 text-xs font-semibold text-blue-400 hover:text-blue-300 transition-all flex items-center justify-center gap-1.5"
-            >
-              <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-              <span>Enter Admin Dashboard (One-Click Demo Access)</span>
+          <div className="flex flex-col gap-3 border-t border-line pt-4 text-center">
+            <p className="text-[11px] text-gray-500">Testing locally without backend credentials?</p>
+            <button onClick={handleQuickDemoLogin} className="am-btn-ghost w-full text-xs">
+              <Sparkles className="w-3.5 h-3.5 text-amber-300" aria-hidden="true" />
+              <span>Enter admin dashboard (one-click demo access)</span>
             </button>
           </div>
         </div>
@@ -466,137 +457,62 @@ export default function AdminPanel() {
     );
   }
 
-  // ------------------- MAIN ADMIN PANEL (THEMED) -------------------
+  const adminNav = MAIN_MODULES.map((mod) => ({
+    ...mod,
+    section: mod.id === "analytics" ? "Insights" : "Operations",
+    badge: mod.id === "mentors" && mentorCounts.pending > 0 ? mentorCounts.pending : null,
+  }));
+
+  const statTiles = [
+    { label: "Total users", value: stats.usersCount || 56, icon: Users, tone: "brand" },
+    { label: "Verified mentors", value: stats.mentorsCount || 14, icon: CheckCircle, tone: "signal" },
+    { label: "Pending mentors", value: mentorCounts.pending || stats.pendingMentors || 3, icon: Clock, tone: "amber" },
+    { label: "Contests", value: contests.length || stats.contestsCount || 8, icon: Trophy, tone: "brand" },
+    { label: "Question bank", value: questions.length || stats.questionsCount || 48, icon: Code2, tone: "neutral" },
+  ];
+
+  // ------------------- MAIN ADMIN PANEL -------------------
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-950 via-[#0a0f1d] to-black_A text-white pt-24 pb-20 px-4 md:px-10 font-sans">
-      <div className="max-w-7xl mx-auto space-y-8">
-        {/* Top Header Row */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-gray-900/80 backdrop-blur-xl border border-gray-800 p-6 rounded-3xl shadow-2xl">
-          <div className="flex items-center space-x-3">
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-blue-600 to-purple-600 flex items-center justify-center shadow-lg shadow-blue-500/20">
-              <Shield className="w-6 h-6 text-white" />
-            </div>
-            <div>
-              <div className="flex items-center space-x-2">
-                <h1 className="text-2xl font-extrabold text-white">
-                  AlgoMate Admin Console
-                </h1>
-                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-950 text-emerald-400 border border-emerald-800">
-                  Superadmin
-                </span>
-              </div>
-              <p className="text-xs text-gray-400">
-                Unified administration for mentors, contests, question bank & telemetry.
-              </p>
-            </div>
-          </div>
+    <DashboardShell
+      roleLabel="Admin"
+      basePath="/admin"
+      items={adminNav}
+      activeId={activeModule}
+      onSelect={setActiveModule}
+      user={{ Name: "Administrator", Email: "Superadmin access" }}
+      onLogout={logout}
+      showQuickLinks={false}
+      headerActions={
+        <>
+          <span className="am-badge hidden border-signal-400/30 bg-signal-400/10 text-signal-400 md:inline-flex">
+            <span className="h-1.5 w-1.5 rounded-full bg-current animate-pulse" />
+            Operational
+          </span>
+          <button
+            onClick={() => { setLeaderboardContestId(""); setActiveModule("leaderboard"); }}
+            className="am-btn-ghost hidden text-xs sm:inline-flex"
+          >
+            <Award className="h-3.5 w-3.5" aria-hidden="true" />
+            Leaderboard
+          </button>
+          <Link to="/contests" className="am-btn-ghost hidden text-xs md:inline-flex">
+            <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+            Live contests hub
+          </Link>
+        </>
+      }
+    >
+      <div className="flex flex-col gap-8">
+        <PageHeader
+          eyebrow="Superadmin"
+          title="Platform command center"
+          description="Unified administration for mentors, contests, question bank and telemetry."
+        />
 
-          <div className="flex items-center space-x-3">
-            <button
-              onClick={() => { setLeaderboardContestId(""); setActiveModule("leaderboard"); }}
-              className="px-4 py-2 rounded-xl bg-emerald-600/30 hover:bg-emerald-600 text-xs font-semibold text-emerald-300 hover:text-white transition-all border border-emerald-700"
-            >
-              Contest Leaderboard
-            </button>
-            <Link
-              to="/contests"
-              className="px-4 py-2 rounded-xl bg-gray-800 hover:bg-gray-700 text-xs font-semibold text-gray-300 hover:text-white transition-all border border-gray-700"
-            >
-              View Live Contests Hub
-            </Link>
-            <button
-              onClick={logout}
-              className="flex items-center space-x-1.5 text-xs font-semibold text-red-400 hover:text-red-300 bg-red-950/30 hover:bg-red-950/50 border border-red-800/40 px-4 py-2 rounded-xl transition-all"
-            >
-              <LogOut className="w-3.5 h-3.5" />
-              <span>Log out</span>
-            </button>
-          </div>
-        </div>
-
-        {/* Stats Overview Bar */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-          <div className="bg-gray-900/60 border border-gray-800/80 p-4 rounded-2xl">
-            <p className="text-[11px] text-gray-400 font-semibold uppercase tracking-wider">
-              Total Users
-            </p>
-            <p className="text-2xl font-extrabold text-white mt-1">
-              {stats.usersCount || 56}
-            </p>
-          </div>
-
-          <div className="bg-gray-900/60 border border-gray-800/80 p-4 rounded-2xl">
-            <p className="text-[11px] text-gray-400 font-semibold uppercase tracking-wider">
-              Verified Mentors
-            </p>
-            <p className="text-2xl font-extrabold text-emerald-400 mt-1">
-              {stats.mentorsCount || 14}
-            </p>
-          </div>
-
-          <div className="bg-gray-900/60 border border-gray-800/80 p-4 rounded-2xl">
-            <p className="text-[11px] text-gray-400 font-semibold uppercase tracking-wider">
-              Pending Mentors
-            </p>
-            <p className="text-2xl font-extrabold text-amber-400 mt-1">
-              {mentorCounts.pending || stats.pendingMentors || 3}
-            </p>
-          </div>
-
-          <div className="bg-gray-900/60 border border-gray-800/80 p-4 rounded-2xl">
-            <p className="text-[11px] text-gray-400 font-semibold uppercase tracking-wider">
-              Contests
-            </p>
-            <p className="text-2xl font-extrabold text-blue-400 mt-1">
-              {contests.length || stats.contestsCount || 8}
-            </p>
-          </div>
-
-          <div className="bg-gray-900/60 border border-gray-800/80 p-4 rounded-2xl">
-            <p className="text-[11px] text-gray-400 font-semibold uppercase tracking-wider">
-              Question Bank
-            </p>
-            <p className="text-2xl font-extrabold text-purple-400 mt-1">
-              {questions.length || stats.questionsCount || 48}
-            </p>
-          </div>
-
-          <div className="bg-gray-900/60 border border-gray-800/80 p-4 rounded-2xl">
-            <p className="text-[11px] text-gray-400 font-semibold uppercase tracking-wider">
-              Platform Health
-            </p>
-            <p className="text-xs font-bold text-emerald-400 mt-2 flex items-center gap-1">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-              <span>Operational</span>
-            </p>
-          </div>
-        </div>
-
-        {/* Primary Navigation Tabs */}
-        <div className="flex border-b border-gray-800 overflow-x-auto space-x-2 pb-1">
-          {MAIN_MODULES.map((mod) => {
-            const Icon = mod.icon;
-            const isActive = activeModule === mod.id;
-            return (
-              <button
-                key={mod.id}
-                onClick={() => setActiveModule(mod.id)}
-                className={`flex items-center space-x-2 px-5 py-3 rounded-2xl text-xs md:text-sm font-bold transition-all whitespace-nowrap ${
-                  isActive
-                    ? "bg-blue-600 text-white shadow-lg shadow-blue-600/30"
-                    : "text-gray-400 hover:text-white hover:bg-gray-900/80 border border-transparent"
-                }`}
-              >
-                <Icon className="w-4 h-4" />
-                <span>{mod.label}</span>
-                {mod.id === "mentors" && mentorCounts.pending > 0 && (
-                  <span className="ml-1.5 px-2 py-0.2 rounded-full text-[10px] bg-amber-500 text-gray-950 font-extrabold">
-                    {mentorCounts.pending}
-                  </span>
-                )}
-              </button>
-            );
-          })}
+        <div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-5">
+          {statTiles.map((t, i) => (
+            <StatCard key={t.label} index={i} label={t.label} value={t.value} icon={t.icon} tone={t.tone} />
+          ))}
         </div>
 
         {/* ================= MODULE 1: MENTOR APPLICATIONS ================= */}
@@ -1214,6 +1130,6 @@ export default function AdminPanel() {
           </div>
         </div>
       )}
-    </div>
+    </DashboardShell>
   );
 }
