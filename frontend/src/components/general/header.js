@@ -1,121 +1,146 @@
-import React, { useEffect, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
-import { ChevronDown, Menu, X } from "lucide-react";
+import React from "react";
 import Logo from "./../../assets/Logos/AlgoMate.png";
+import { Link, useLocation } from "react-router-dom";
 import { useAppContext } from "../../context/userContext";
-import { avatarFor, onAvatarError } from "../../utils/avatar";
-import "./chrome.css";
+import { Login } from "@mui/icons-material";
 import "./logo.css";
-
-const MENUS = [
-  {
-    label: "Courses",
-    items: [
-      { to: "/course/dsa_in_cpp", label: "DSA in C++", sub: "Data structures and algorithms" },
-      { to: "/course/dsa_in_java", label: "DSA in Java", sub: "Data structures and algorithms" },
-      { to: "/course/dsa_in_python", label: "DSA in Python", sub: "Data structures and algorithms" },
-      { to: "/course/system_design", label: "System design", sub: "Design scalable systems" },
-      { to: "/course/fullstack", label: "Full stack", sub: "Frontend and backend development" },
-    ],
-  },
-  {
-    label: "Explore",
-    items: [
-      { to: "/mentorSearch", label: "Mentors", sub: "Chat or book a doubt session" },
-      { to: "/resumeAnalyzer", label: "Resume AI", sub: "Get feedback on your resume" },
-      { to: "/store", label: "Coin store", sub: "Spend the coins you earn" },
-    ],
-  },
-  {
-    label: "Practice",
-    items: [
-      { to: "/sheet", label: "Practice sheet", sub: "DSA problems by topic" },
-      { to: "/contests", label: "Weekly contests", sub: "Compete and win coins" },
-    ],
-  },
-];
-
+import { avatarFor, onAvatarError } from "../../utils/avatar";
+import { ShoppingBag } from "lucide-react";
 function Header() {
   const { user } = useAppContext();
   const location = useLocation();
-  const [open, setOpen] = useState(false);
 
-  useEffect(() => setOpen(false), [location.pathname]);
-
-  const hidden =
+  const shouldHideHeader =
     location.pathname.startsWith("/user/assessment/") ||
     location.pathname.startsWith("/notesEditor");
 
-  const profilePath =
-    user?.Type === "Mentor" ? "/dashboard/mentor/profile" : "/dashboard/user/profile";
-
-  const menuActive = (m) => m.items.some((i) => location.pathname.startsWith(i.to));
-
   return (
-    <header id="header" className={`am-header ${hidden ? "is-hidden" : ""}`}>
-      <div className="am-header__bar">
-        <Link to="/" className="am-brand" aria-label="AlgoMate home">
-          <img src={Logo} alt="" className="logo am-logo" />
-          <span>AlgoMate</span>
+    <header
+      id="header"
+      className={`fixed z-50 w-full h-[70px] ${
+        shouldHideHeader ? "hidden" : "flex"
+      } justify-between items-center bg-black_B p-8 border-b border-slate-600 shadow-md shadow-slate-900`}
+    >
+      {/* Logo */}
+      <section>
+        <Link
+          to="/"
+          className="flex flex-row justify-center items-center space-x-2"
+        >
+          <img
+            src={Logo}
+            alt="Logo"
+            className="logo h-12 w-12 cursor-pointer border-[4px] p-1 bg-clip-text border-opacity-60 border-white rounded-full"
+          />
+          <h1 className="text-3xl font-semibold mt-2 text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-400 font-teko tracking-wide">
+            AlgoMate
+          </h1>
+        </Link>
+      </section>
+
+      {/* Navigation & Actions */}
+      <section className="hidden sm:flex flex-row space-x-6">
+        {/* Home */}
+        <Link to="/">
+          <button className="text-white hover:bg-slate-800 px-8 py-2 rounded-md transition-all duration-500 flex flex-col items-center">
+            <img
+              alt="icon"
+              className="w-5 h-5 opacity-80"
+              src="https://img.icons8.com/?size=100&id=14096&format=png&color=ffffff"
+            />
+            <h2 className="text-sm">Home</h2>
+          </button>
         </Link>
 
-        <nav className="am-nav" aria-label="Main">
-          {MENUS.map((m) => (
-            <div key={m.label} className={`am-item ${menuActive(m) ? "is-active" : ""}`}>
-              <button aria-haspopup="true">
-                {m.label}
-                <ChevronDown size={15} />
-              </button>
-              <div className="am-menu">
-                {m.items.map((i) => (
-                  <Link key={i.to} to={i.to}>
-                    {i.label}
-                    <small>{i.sub}</small>
-                  </Link>
-                ))}
-              </div>
-            </div>
-          ))}
-          <div className={`am-item ${location.pathname.startsWith("/contests") ? "is-active" : ""}`}>
-            <Link to="/contests">
-              Contests <span className="am-live" aria-hidden="true" />
-            </Link>
-          </div>
-        </nav>
+        {/* Jobs: hidden for now. Restore by adding back <Link to="/jobs"> button here. */}
 
-        <div className="am-actions">
+        <Link to="/sheet">
+          <button className="text-white hover:bg-slate-800 px-8 py-2 rounded-md transition-all duration-500 flex flex-col items-center">
+            <img
+              alt="icon"
+              className="w-5 h-5 opacity-80"
+              src="https://img.icons8.com/?size=100&id=11260&format=png&color=ffffff"
+            />
+            <h2 className="text-sm">Practice</h2>
+          </button>
+        </Link>
+
+        {/* Contests */}
+        <Link to="/contests">
+          <button className="text-white hover:bg-slate-800 px-8 py-2 rounded-md transition-all duration-500 flex flex-col items-center relative">
+            <img
+              alt="icon"
+              className="w-5 h-5 opacity-80"
+              src="https://img.icons8.com/?size=100&id=11562&format=png&color=ffffff"
+            />
+            <h2 className="text-sm flex items-center gap-1">
+              <span>Contests</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            </h2>
+          </button>
+        </Link>
+
+        {/* Store */}
+        <Link to="/store">
+          <button className="text-white hover:bg-slate-800 px-8 py-2 rounded-md transition-all duration-500 flex flex-col items-center">
+            <ShoppingBag className="w-5 h-5 opacity-80" />
+            <h2 className="text-sm">Store</h2>
+          </button>
+        </Link>
+
+        {/* Mentor */}
+        <Link to="/mentorSearch">
+          <button className="text-white hover:bg-slate-800 px-8 py-2 rounded-md transition-all duration-500 flex flex-col items-center">
+            <img
+              alt="icon"
+              className="w-5 h-5 opacity-80"
+              src="https://img.icons8.com/?size=100&id=h6K7nHsVjMMU&format=png&color=ffffff"
+            />
+            <h2 className="text-sm">Mentor</h2>
+          </button>
+        </Link>
+
+        <Link to="/resumeAnalyzer">
+          <button className="text-white hover:bg-slate-800 px-8 py-2 rounded-md transition-all duration-500 flex flex-col items-center">
+            <img
+              alt="icon"
+              className="w-5 h-5 opacity-80"
+              src="https://img.icons8.com/?size=100&id=GVghUo9qfGPW&format=png&color=ffffff"
+            />
+            <h2 className="text-sm">Resume AI</h2>
+          </button>
+        </Link>
+
+        {/* Profile/Login */}
+        <div>
           {user ? (
-            <Link to={profilePath} className="am-profile">
-              <img src={avatarFor(user?.Picture, user?.Name)} onError={onAvatarError(user?.Name)} alt="" />
-              <span>{user.Name.split(" ")[0]}</span>
+            <Link
+              to={
+                user?.Type === "Mentor"
+                  ? "/dashboard/mentor/profile"
+                  : "/dashboard/user/profile"
+              }
+            >
+              <button className="bg-slate-600 justify-center w-40 bg-opacity-20 hover:bg-opacity-100 hover:scale-90 text-white font-serif tracking-wider px-4 py-2 scale-[85%] rounded-md transition-all duration-200 flex items-center space-x-4 mt-1">
+                <h2 className="truncate">{user.Name.split(" ")[0]}</h2>
+                <img
+                  src={avatarFor(user?.Picture, user?.Name)}
+                  onError={onAvatarError(user?.Name)}
+                  alt="profile_picture"
+                  className="w-8 h-8 p-1 border-2 border-opacity-50 border-white rounded-full"
+                />
+              </button>
             </Link>
           ) : (
-            <Link to="/auth/user" className="am-cta">Get Started</Link>
+            <Link to="/auth/user">
+              <button className="bg-slate-700 w-36 mt-2 bg-opacity-40 hover:bg-opacity-100 hover:scale-95 justify-center text-white font-serif tracking-wider px-4 py-2 rounded-md transition-all duration-200 flex items-center space-x-2 ">
+                <h2 className="truncate">Login</h2>
+                <Login className="w-8 h-8 text-white" />
+              </button>
+            </Link>
           )}
-          <button
-            className="am-burger"
-            onClick={() => setOpen((o) => !o)}
-            aria-label={open ? "Close menu" : "Open menu"}
-            aria-expanded={open}
-          >
-            {open ? <X size={20} /> : <Menu size={20} />}
-          </button>
         </div>
-      </div>
-
-      <div className={`am-drawer ${open ? "is-open" : ""}`}>
-        {MENUS.map((m) => (
-          <React.Fragment key={m.label}>
-            <h4>{m.label}</h4>
-            {m.items.map((i) => (
-              <Link key={i.to} to={i.to}>{i.label}</Link>
-            ))}
-          </React.Fragment>
-        ))}
-        <Link to={user ? profilePath : "/auth/user"} className="am-cta">
-          {user ? "Your profile" : "Get Started"}
-        </Link>
-      </div>
+      </section>
     </header>
   );
 }
