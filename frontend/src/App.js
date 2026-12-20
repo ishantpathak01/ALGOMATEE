@@ -1,5 +1,6 @@
 import React, { useEffect, useState, lazy, Suspense } from "react";
 import "./App.css";
+import "./algomatee-theme.css";
 import {
   BrowserRouter as Router,
   Routes,

@@ -1,0 +1,101 @@
+/* AlgoMate shared visual system — aligned with the supplied homepage palette.
+   Scope excludes the homepage itself and the separately themed dashboard shell. */
+:root {
+  --am-page: #0a0a0d;
+  --am-surface: #131318;
+  --am-surface-raised: #1a1a21;
+  --am-surface-hover: #22222b;
+  --am-border: rgba(255,255,255,.08);
+  --am-border-strong: rgba(255,255,255,.15);
+  --am-text: #f4f4f6;
+  --am-muted: #a3a3b2;
+  --am-violet: #8b6cf0;
+  --am-blue: #6f86f5;
+  --am-lilac: #b79af2;
+}
+
+html, body, #root { min-height: 100%; background: var(--am-page); }
+body { color: var(--am-text); }
+.App { background: var(--am-page); color: var(--am-text); }
+
+/* Dark surfaces used by public pages, practice, course and contest screens. */
+.App:not(:has(.hp)):not(:has(.am-dash)) .bg-black,
+.App:not(:has(.hp)):not(:has(.am-dash)) .bg-black_A,
+.App:not(:has(.hp)):not(:has(.am-dash)) .bg-gray-950,
+.App:not(:has(.hp)):not(:has(.am-dash)) .bg-slate-950:not(.am-dash *) { background-color: var(--am-page) !important; }
+.App:not(:has(.hp)):not(:has(.am-dash)) .bg-gray-900,
+.App:not(:has(.hp)):not(:has(.am-dash)) .bg-slate-900,
+.App:not(:has(.hp)):not(:has(.am-dash)) .bg-black_B:not(.am-dash *) { background-color: var(--am-surface) !important; }
+.App:not(:has(.hp)):not(:has(.am-dash)) .bg-gray-800,
+.App:not(:has(.hp)):not(:has(.am-dash)) .bg-slate-800:not(.am-dash *) { background-color: var(--am-surface-raised) !important; }
+.App:not(:has(.hp)):not(:has(.am-dash)) .bg-gray-700,
+.App:not(:has(.hp)):not(:has(.am-dash)) .bg-slate-700:not(.am-dash *) { background-color: var(--am-surface-hover) !important; }
+.App:not(:has(.hp)):not(:has(.am-dash)) .bg-gray-900\/40,
+.App:not(:has(.hp)):not(:has(.am-dash)) .bg-gray-900\/50,
+.App:not(:has(.hp)):not(:has(.am-dash)) .bg-gray-900\/60,
+.App:not(:has(.hp)):not(:has(.am-dash)) .bg-gray-800\/40,
+.App:not(:has(.hp)):not(:has(.am-dash)) .bg-gray-800\/50,
+.App:not(:has(.hp)):not(:has(.am-dash)) .bg-gray-800\/60:not(.am-dash *) { background-color: rgba(19,19,24,.72) !important; }
+
+/* Convert legacy blue/purple accents to homepage's violet-to-blue accent. */
+.App:not(:has(.hp)):not(:has(.am-dash)) .bg-blue-600,
+.App:not(:has(.hp)):not(:has(.am-dash)) .bg-blue-500,
+.App:not(:has(.hp)):not(:has(.am-dash)) .bg-indigo-600,
+.App:not(:has(.hp)):not(:has(.am-dash)) .bg-indigo-500,
+.App:not(:has(.hp)):not(:has(.am-dash)) .bg-purple-600,
+.App:not(:has(.hp)):not(:has(.am-dash)) .bg-purple-500:not(.am-dash *) {
+  background: linear-gradient(100deg, var(--am-blue), var(--am-lilac)) !important;
+  color: #fff !important;
+}
+.App:not(:has(.hp)):not(:has(.am-dash)) .text-blue-400,
+.App:not(:has(.hp)):not(:has(.am-dash)) .text-blue-500,
+.App:not(:has(.hp)):not(:has(.am-dash)) .text-indigo-300,
+.App:not(:has(.hp)):not(:has(.am-dash)) .text-indigo-400,
+.App:not(:has(.hp)):not(:has(.am-dash)) .text-purple-400:not(.am-dash *) { color: var(--am-lilac) !important; }
+.App:not(:has(.hp)):not(:has(.am-dash)) .border-blue-500,
+.App:not(:has(.hp)):not(:has(.am-dash)) .border-indigo-500,
+.App:not(:has(.hp)):not(:has(.am-dash)) .border-purple-500:not(.am-dash *) { border-color: rgba(183,154,242,.42) !important; }
+.App:not(:has(.hp)):not(:has(.am-dash)) .hover\:bg-gray-800:hover,
+.App:not(:has(.hp)):not(:has(.am-dash)) .hover\:bg-slate-800:hover,
+.App:not(:has(.hp)):not(:has(.am-dash)) .hover\:bg-gray-700:not(.am-dash *):hover { background-color: var(--am-surface-hover) !important; }
+
+/* Consistent card, panel, border and shadow language. */
+.App:not(:has(.hp)):not(:has(.am-dash)) .rounded-xl.border,
+.App:not(:has(.hp)):not(:has(.am-dash)) .rounded-2xl.border,
+.App:not(:has(.hp)):not(:has(.am-dash)) .rounded-3xl.border:not(.am-dash *) {
+  border-color: var(--am-border) !important;
+  box-shadow: 0 14px 34px rgba(0,0,0,.12);
+}
+.App:not(:has(.hp)):not(:has(.am-dash)) .border-gray-700,
+.App:not(:has(.hp)):not(:has(.am-dash)) .border-gray-800,
+.App:not(:has(.hp)):not(:has(.am-dash)) .border-slate-700,
+.App:not(:has(.hp)):not(:has(.am-dash)) .border-slate-800:not(.am-dash *) { border-color: var(--am-border) !important; }
+.App:not(:has(.hp)):not(:has(.am-dash)) .shadow-blue-600\/30,
+.App:not(:has(.hp)):not(:has(.am-dash)) .shadow-purple-600\/30:not(.am-dash *) { box-shadow: 0 8px 28px rgba(139,108,240,.2) !important; }
+
+/* Inputs, selects and textareas across forms/auth, filters and admin tools. */
+.App:not(:has(.hp)):not(:has(.am-dash)) input:not([type="checkbox"]):not([type="radio"]),
+.App:not(:has(.hp)):not(:has(.am-dash)) textarea,
+.App:not(:has(.hp)):not(:has(.am-dash)) select:not(.am-dash *) {
+  color: var(--am-text);
+  background-color: var(--am-surface) !important;
+  border-color: var(--am-border-strong) !important;
+  border-radius: 10px;
+}
+.App:not(:has(.hp)):not(:has(.am-dash)) input::placeholder,
+.App:not(:has(.hp)):not(:has(.am-dash)) textarea::placeholder:not(.am-dash *) { color: #777786; }
+.App:not(:has(.hp)):not(:has(.am-dash)) input:focus,
+.App:not(:has(.hp)):not(:has(.am-dash)) textarea:focus,
+.App:not(:has(.hp)):not(:has(.am-dash)) select:not(.am-dash *):focus { outline: 2px solid rgba(183,154,242,.42); outline-offset: 1px; }
+
+/* Smooth, quiet interaction feedback matching homepage cards and controls. */
+.App:not(:has(.hp)):not(:has(.am-dash)) button,
+.App:not(:has(.hp)):not(:has(.am-dash)) a:not(.am-dash *) { transition: background-color .18s ease, border-color .18s ease, color .18s ease, transform .18s ease; }
+.App:not(:has(.hp)):not(:has(.am-dash)) button:focus-visible,
+.App:not(:has(.hp)):not(:has(.am-dash)) a:not(.am-dash *):focus-visible { outline: 2px solid var(--am-lilac); outline-offset: 3px; }
+.App:not(:has(.hp)):not(:has(.am-dash)) ::selection:not(.am-dash *) { color: #fff; background: rgba(139,108,240,.45); }
+
+@media (prefers-reduced-motion: reduce) {
+  .App:not(:has(.hp)):not(:has(.am-dash)) button,
+  .App:not(:has(.hp)):not(:has(.am-dash)) a { transition: none; }
+}
