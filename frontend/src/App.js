@@ -75,6 +75,8 @@ const DoubtSessionMentor = lazy(() =>
 );
 const DoubtSessionUser = lazy(() => import("./Views/dashboard/user/videoCall"));
 const UserProfile = lazy(() => import("./Views/dashboard/user/profile"));
+const UserOverview = lazy(() => import("./Views/dashboard/user/overview"));
+const MentorOverview = lazy(() => import("./Views/dashboard/mentor/overview"));
 const UserStudyPlansList = lazy(() =>
   import("./Views/dashboard/user/blueprint/blueprintsList")
 );
@@ -111,7 +113,10 @@ function App() {
   const [loading, setLoading] = useState(true);
   useEffect(() => {
     const handleResize = () => {
-      setIsMobile(window.innerWidth >= 1024);
+      const isResponsiveArea = /^\/(dashboard|admin)(\/|$)/.test(
+        window.location.pathname
+      );
+      setIsMobile(isResponsiveArea || window.innerWidth >= 1024);
     };
     handleResize();
     window.addEventListener("resize", handleResize);
@@ -299,6 +304,7 @@ function App() {
                       />
                     }
                   >
+                    <Route index element={<UserOverview />} />
                     <Route path="chats" element={<UserChats />} />
                     <Route path="profile" element={<UserProfile />} />
                     <Route path="doubts" element={<UserDoubts />} />
@@ -349,6 +355,7 @@ function App() {
                       />
                     }
                   >
+                    <Route index element={<MentorOverview />} />
                     <Route path="profile" element={<MentorProfile />} />
                     <Route path="jobs" element={<MentorJobs />} />
                     <Route path="mentorship" element={<MentorMentorship />} />

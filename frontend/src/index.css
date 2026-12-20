@@ -6,17 +6,146 @@
 :root {
   --bg-color-A: #ffffff;
   --bg-color-B: #000000;
+  --bg-color: #06080f;
+  --text-color: #e8ecf4;
+  color-scheme: dark;
 }
 
 /* Dark Theme */
 [data-theme="dark"] {
-  --bg-color: #111b28;
-  --text-color: #ffffff;
+  --bg-color: #06080f;
+  --text-color: #e8ecf4;
 }
 
 /* Apply These Variables */
+html {
+  background-color: #06080f;
+}
+
 body {
   background-color: var(--bg-color);
   color: var(--text-color);
   transition: background 0.3s ease;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@layer components {
+  /* Surfaces */
+  .am-card {
+    @apply relative rounded-2xl border border-line bg-ink-800/80 shadow-panel backdrop-blur-sm;
+  }
+  .am-card-hover {
+    @apply transition-all duration-300 hover:-translate-y-0.5 hover:border-line-strong;
+  }
+  .am-inset {
+    @apply rounded-xl border border-line bg-ink-900/70;
+  }
+
+  /* Typography */
+  .am-eyebrow {
+    @apply font-display text-[11px] font-medium uppercase tracking-[0.14em] text-gray-400;
+  }
+  .am-title {
+    @apply font-display text-2xl font-semibold tracking-tight text-gray-50 text-balance md:text-3xl;
+  }
+  .am-subtitle {
+    @apply text-sm leading-relaxed text-gray-400 text-pretty;
+  }
+
+  /* Buttons */
+  .am-btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 focus-visible:ring-offset-ink disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .am-btn-primary {
+    @apply am-btn bg-brand-500 text-gray-50 shadow-glow hover:bg-brand-400;
+  }
+  .am-btn-ghost {
+    @apply am-btn border border-line bg-ink-700/60 text-gray-200 hover:border-line-strong hover:bg-ink-600 hover:text-gray-50;
+  }
+  .am-btn-danger {
+    @apply am-btn border border-red-500/30 bg-red-500/10 text-red-300 hover:bg-red-500/20 hover:text-red-200;
+  }
+
+  /* Forms */
+  .am-input {
+    @apply w-full rounded-xl border border-line bg-ink-900 px-4 py-2.5 text-sm text-gray-100 placeholder:text-gray-500 transition-colors focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/25;
+  }
+  .am-label {
+    @apply text-xs font-medium text-gray-300;
+  }
+
+  /* Badges */
+  .am-badge {
+    @apply inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-medium;
+  }
+
+  /* Tables */
+  .am-table {
+    @apply w-full border-collapse text-left text-sm;
+  }
+  .am-table thead th {
+    @apply border-b border-line px-4 py-3 font-display text-[11px] font-medium uppercase tracking-[0.12em] text-gray-400;
+  }
+  .am-table tbody td {
+    @apply border-b border-line px-4 py-3 text-gray-200;
+  }
+  .am-table tbody tr {
+    @apply transition-colors hover:bg-ink-700/50;
+  }
+}
+
+/* Dashboard content area: subtle grid backdrop gives the workspace a technical feel */
+.am-workspace {
+  background-color: #06080f;
+  background-image: linear-gradient(rgba(148, 163, 196, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 196, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-position: -1px -1px;
+}
+
+/* Premium thin scrollbars */
+.am-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #283149 transparent;
+}
+.am-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.am-scroll::-webkit-scrollbar-thumb {
+  background: #283149;
+  border-radius: 999px;
+}
+.am-scroll::-webkit-scrollbar-thumb:hover {
+  background: #3e4862;
+}
+.am-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* MUI X Charts on dark surfaces */
+.am-chart .MuiChartsAxis-line,
+.am-chart .MuiChartsAxis-tick {
+  stroke: rgba(148, 163, 196, 0.18) !important;
+}
+.am-chart .MuiChartsAxis-tickLabel {
+  fill: #8590a8 !important;
+  font-family: Inter, sans-serif !important;
+  font-size: 11px !important;
+}
+.am-chart .MuiChartsGrid-line {
+  stroke: rgba(148, 163, 196, 0.08) !important;
+}
+.am-chart .MuiChartsLegend-label {
+  fill: #a9b3c7 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

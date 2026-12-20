@@ -12,7 +12,9 @@ function Header() {
 
   const shouldHideHeader =
     location.pathname.startsWith("/user/assessment/") ||
-    location.pathname.startsWith("/notesEditor");
+    location.pathname.startsWith("/notesEditor") ||
+    location.pathname.startsWith("/dashboard") ||
+    location.pathname.startsWith("/admin");
 
   return (
     <header
