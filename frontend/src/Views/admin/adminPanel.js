@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import "../../components/dashboard/dashboard-theme.css";
 import toast from "react-hot-toast";
 import {
   Shield,
@@ -392,7 +393,7 @@ export default function AdminPanel() {
   // ------------------- LOGIN SCREEN (THEMED) -------------------
   if (!token) {
     return (
-      <div className="min-h-screen bg-gradient-to-b from-gray-950 via-[#0a0f1d] to-black_A flex items-center justify-center text-white px-4 pt-24 pb-12 font-sans relative overflow-hidden">
+      <div className="am-dash min-h-screen bg-gradient-to-b from-gray-950 via-[#0a0f1d] to-black_A flex items-center justify-center text-white px-4 pt-24 pb-12 font-sans relative overflow-hidden">
         {/* Glow circles */}
         <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-600/15 rounded-full blur-3xl pointer-events-none"></div>
         <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-600/15 rounded-full blur-3xl pointer-events-none"></div>
@@ -468,7 +469,44 @@ export default function AdminPanel() {
 
   // ------------------- MAIN ADMIN PANEL (THEMED) -------------------
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-950 via-[#0a0f1d] to-black_A text-white pt-24 pb-20 px-4 md:px-10 font-sans">
+    <div className="am-dash am-admin min-h-screen bg-gradient-to-b from-gray-950 via-[#0a0f1d] to-black_A text-white pt-24 pb-20 px-4 md:px-10 font-sans">
+      {/* Sidebar (desktop) */}
+      <aside className="am-admin__side" aria-label="Admin sections">
+        <div className="am-admin__head">
+          <strong>Admin console</strong>
+          <span>Superadmin</span>
+        </div>
+        <nav>
+          {MAIN_MODULES.map((mod) => {
+            const Icon = mod.icon;
+            return (
+              <button
+                key={mod.id}
+                onClick={() => setActiveModule(mod.id)}
+                className={`am-side__item ${activeModule === mod.id ? "is-active" : ""}`}
+                aria-current={activeModule === mod.id ? "page" : undefined}
+              >
+                <Icon size={20} />
+                <span>{mod.label}</span>
+                {mod.id === "mentors" && mentorCounts.pending > 0 && (
+                  <span className="am-admin__badge">{mentorCounts.pending}</span>
+                )}
+              </button>
+            );
+          })}
+        </nav>
+        <div className="am-admin__links">
+          <Link to="/contests" className="am-side__item">
+            <Trophy size={20} />
+            <span>Live contests hub</span>
+          </Link>
+          <button onClick={logout} className="am-side__item am-side__logout">
+            <LogOut size={20} />
+            <span>Log out</span>
+          </button>
+        </div>
+      </aside>
+
       <div className="max-w-7xl mx-auto space-y-8">
         {/* Top Header Row */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-gray-900/80 backdrop-blur-xl border border-gray-800 p-6 rounded-3xl shadow-2xl">
@@ -491,7 +529,7 @@ export default function AdminPanel() {
             </div>
           </div>
 
-          <div className="flex items-center space-x-3">
+          <div className="flex items-center space-x-3 lg:hidden">
             <button
               onClick={() => { setLeaderboardContestId(""); setActiveModule("leaderboard"); }}
               className="px-4 py-2 rounded-xl bg-emerald-600/30 hover:bg-emerald-600 text-xs font-semibold text-emerald-300 hover:text-white transition-all border border-emerald-700"
@@ -521,7 +559,7 @@ export default function AdminPanel() {
               Total Users
             </p>
             <p className="text-2xl font-extrabold text-white mt-1">
-              {stats.usersCount || 56}
+              {stats.usersCount || 0}
             </p>
           </div>
 
@@ -530,7 +568,7 @@ export default function AdminPanel() {
               Verified Mentors
             </p>
             <p className="text-2xl font-extrabold text-emerald-400 mt-1">
-              {stats.mentorsCount || 14}
+              {stats.mentorsCount || 0}
             </p>
           </div>
 
@@ -539,7 +577,7 @@ export default function AdminPanel() {
               Pending Mentors
             </p>
             <p className="text-2xl font-extrabold text-amber-400 mt-1">
-              {mentorCounts.pending || stats.pendingMentors || 3}
+              {mentorCounts.pending || stats.pendingMentors || 0}
             </p>
           </div>
 
@@ -548,7 +586,7 @@ export default function AdminPanel() {
               Contests
             </p>
             <p className="text-2xl font-extrabold text-blue-400 mt-1">
-              {contests.length || stats.contestsCount || 8}
+              {contests.length || stats.contestsCount || 0}
             </p>
           </div>
 
@@ -557,7 +595,7 @@ export default function AdminPanel() {
               Question Bank
             </p>
             <p className="text-2xl font-extrabold text-purple-400 mt-1">
-              {questions.length || stats.questionsCount || 48}
+              {questions.length || stats.questionsCount || 0}
             </p>
           </div>
 
@@ -573,7 +611,7 @@ export default function AdminPanel() {
         </div>
 
         {/* Primary Navigation Tabs */}
-        <div className="flex border-b border-gray-800 overflow-x-auto space-x-2 pb-1">
+        <div className="flex border-b border-gray-800 overflow-x-auto space-x-2 pb-1 lg:hidden">
           {MAIN_MODULES.map((mod) => {
             const Icon = mod.icon;
             const isActive = activeModule === mod.id;

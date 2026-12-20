@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback, useRef } from "react";
+import "../../components/dashboard/dashboard-theme.css";
 import toast from "react-hot-toast";
 import {
   getAllContests,
@@ -117,7 +118,7 @@ export default function AdminContestResults({ embedded = false, initialContestId
   };
 
   return (
-    <div className={embedded ? "text-white" : "min-h-screen bg-gray-950 text-white pt-24 pb-16 px-4"}>
+    <div className={embedded ? "text-white" : "am-dash min-h-screen bg-gray-950 text-white pt-24 pb-16 px-4"}>
       <div className={embedded ? "space-y-6" : "max-w-7xl mx-auto space-y-6"}>
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
